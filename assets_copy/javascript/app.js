@@ -1,5 +1,42 @@
 //////////Portfolio Objects/////////////
 $(document).ready(function(){
+    const themeToggleButtons = document.querySelectorAll('.theme-toggle');
+    let currentTheme = 'dark';
+
+    try {
+        const savedTheme = window.localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+            currentTheme = savedTheme;
+        }
+    } catch (error) {
+        // Keep the default theme when browser storage is unavailable.
+    }
+
+    const applyTheme = (theme) => {
+        const darkModeEnabled = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+
+        themeToggleButtons.forEach((toggle) => {
+            toggle.setAttribute('aria-checked', String(darkModeEnabled));
+            toggle.setAttribute('aria-label', `${darkModeEnabled ? 'Dark' : 'Light'} mode`);
+            toggle.querySelector('.theme-toggle-label').textContent = darkModeEnabled ? 'Dark' : 'Light';
+        });
+    };
+
+    applyTheme(currentTheme);
+
+    themeToggleButtons.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(currentTheme);
+            try {
+                window.localStorage.setItem('portfolio-theme', currentTheme);
+            } catch (error) {
+                // Theme switching still works for this visit without storage.
+            }
+        });
+    });
+
     let date = new Date();
     console.log(date.getFullYear());
 
