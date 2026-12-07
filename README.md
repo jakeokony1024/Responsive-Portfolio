@@ -1,3 +1,3 @@
 # Responsive-Portfolio
 
-View my personal portfolio page [here(https://jacobokony.netlify.app/)]
+View my personal portfolio page [here](https://jacobokony.netlify.app/)
